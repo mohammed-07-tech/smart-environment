@@ -1,0 +1,15 @@
+flowchart LR
+  U[Navigateur opérateur] <-->|HTTP loopback| D
+  subgraph W[Réseau web Compose]
+    D[dashboard / Nginx + Chart.js]
+  end
+  D <-->|REST /api sur réseau web| B[backend / FastAPI]
+  subgraph I[Réseau interne Compose]
+    S[simulator / capteurs et ventilateurs] <-->|MQTT device| M[broker / Mosquitto]
+    G[gateway / traitement edge] <-->|MQTT device et platform| M
+    P[database / PostgreSQL]
+  end
+  M <-->|MQTT platform sur réseau interne| B
+  B <-->|SQL sur réseau interne| P
+  P --- PV[(postgres_data)]
+  S --- SV[(simulator_state)]

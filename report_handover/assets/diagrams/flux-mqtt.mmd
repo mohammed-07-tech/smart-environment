@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant S as Simulateur
+  participant M as Mosquitto
+  participant G as Passerelle
+  participant B as Backend
+  participant P as PostgreSQL
+  S->>M: device/telemetry
+  M->>G: Mesure brute
+  G->>M: platform/telemetry validée
+  M->>B: Mesure normalisée
+  B->>P: Mesure, alerte et éventuelle commande
+  B->>M: platform/command
+  M->>G: Ordre horodaté et expirant
+  G->>M: device/command
+  M->>S: ON ou OFF
+  S->>M: device/state avec command_id
+  M->>G: État effectivement appliqué
+  G->>M: platform/state
+  M->>B: Retour corrélé
+  B->>P: Résultat et historique
